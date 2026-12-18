@@ -4,6 +4,13 @@ import { AnimatedSection } from "./animated-section"
 
 const projects = [
   {
+    title: "Carry the One",
+    description:
+      "Anthony Chen and I tested whether neural networks learn addition more easily when they write the ones digit first. In my 24-run LSTM study, that change raised held-out exact-match accuracy from 72.2% to 85.6% with 25,000 training examples.",
+    link: "/projects/carry-the-one",
+    tags: ["PyTorch", "LSTMs", "Transformers"],
+  },
+  {
     title: "MCC Predict / MIQA",
     description:
       "Machine learning and merchant intelligence system for predicting Merchant Category Codes from transaction data, descriptors, and merchant metadata. Built data enrichment pipelines, feature engineering workflows, and LLM/API-assisted tools to improve classification accuracy and structure merchant information.",
@@ -47,7 +54,7 @@ export function ProjectsSection() {
           <AnimatedSection key={project.title} delay={index * 100}>
             <Link
               href={project.link}
-              target="_blank"
+              target={project.link.startsWith("/") ? undefined : "_blank"}
               className="group block"
             >
               <div className="flex items-start justify-between gap-4">
