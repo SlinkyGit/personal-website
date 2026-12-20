@@ -1,5 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Download } from "lucide-react"
+import { CarryDemo } from "./carry-demo"
+import { ResultsChart } from "./results-chart"
 
 export const metadata: Metadata = {
   title: "Carry the One | Nikhil Solanki",
@@ -13,21 +16,36 @@ export default function CarryTheOnePage() {
         ← Back to projects
       </Link>
 
-      <article className="mt-9 space-y-8">
+      <article className="mt-9 space-y-10">
         <header className="space-y-2">
           <h1 className="text-3xl font-medium tracking-tight md:text-4xl">Carry the One</h1>
           <p className="text-lg">How Answer Order Shapes Addition in Small Neural Networks</p>
           <p className="text-sm text-muted-foreground">
             Nikhil Solanki and Anthony Chen · Georgia Tech CS 7643 · Fall 2026
           </p>
+          <a href="/reports/carry-the-one.pdf" download
+            className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-accent underline-offset-4 hover:underline">
+            <Download aria-hidden="true" size={16} /> Download the final report
+            <span className="text-muted-foreground font-normal">PDF · 8 pages</span>
+          </a>
         </header>
 
-        <p className="leading-relaxed">
-          When you add 58 and 67 by hand, the first digit you calculate is the 5 in 125.
-          A model writing 125 from left to right has to produce the 1 first. We trained a
-          Transformer and an LSTM to write the answer both ways, as <code>125</code> or{" "}
-          <code>521</code>, while keeping the input and the training budget fixed.
-        </p>
+        <section className="space-y-4">
+          <h2 className="text-xl font-medium">Which digit should come first?</h2>
+          <p className="leading-relaxed">
+            When you add 58 and 67 by hand, you find the 5 in 125 first. A model
+            writing the answer left to right has to predict the 1 first. We trained a
+            Transformer and an LSTM to write the answer both ways, as <code>125</code> or{" "}
+            <code>521</code>, keeping the input and training budget fixed.
+          </p>
+          <p className="leading-relaxed">
+            Step through the sum below. Then compare <strong className="font-medium">Separate</strong> and{" "}
+            <strong className="font-medium">Chained</strong>. Both examples have five carries.
+            In one, every column generates its own carry. In the other, the first carry
+            travels through four more columns.
+          </p>
+          <CarryDemo />
+        </section>
 
         <section className="space-y-2">
           <h2 className="text-xl font-medium">My contribution</h2>
@@ -39,39 +57,30 @@ export default function CarryTheOnePage() {
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-medium">What changed when the ones digit came first?</h2>
-          <table className="w-full text-left text-sm tabular-nums">
-            <caption className="caption-top pb-3 text-left leading-relaxed text-muted-foreground">
-              Held-out sums answered exactly right by my LSTM, averaged across three paired
-              seeds. Each run used 5,000 training updates.
-            </caption>
-            <thead className="border-b border-border">
-              <tr>
-                <th scope="col" className="py-2 pr-2 font-medium">Training examples</th>
-                <th scope="col" className="px-2 py-2 text-right font-medium">Usual order</th>
-                <th scope="col" className="py-2 pl-2 text-right font-medium">Ones digit first</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-border/50">
-                <th scope="row" className="py-2 pr-2 font-normal">10,000</th>
-                <td className="px-2 py-2 text-right">0.74%</td>
-                <td className="py-2 pl-2 text-right">30.01%</td>
-              </tr>
-              <tr className="border-b border-border/50">
-                <th scope="row" className="py-2 pr-2 font-normal">25,000</th>
-                <td className="px-2 py-2 text-right">72.16%</td>
-                <td className="py-2 pl-2 text-right">85.64%</td>
-              </tr>
-            </tbody>
-          </table>
+        <section className="space-y-4">
+          <h2 className="text-xl font-medium">How often did the LSTM get the entire sum right?</h2>
           <p className="leading-relaxed">
-            Carry chains exposed a difference that overall accuracy hides. On pairs of
-            five-digit numbers with exactly five carries, digit error in the usual order
-            rose from 1.21% with no propagation to 33.33% when a carry traveled through
-            four columns. With the ones digit first, digit error stayed below 0.5% at every
-            observed chain length.
+            With 10,000 training examples, writing the ones digit first raised exact-match
+            accuracy from 0.74% to 30.01%. With 25,000 examples, it rose from 72.16% to
+            85.64%. I averaged held-out results over three paired seeds, using 5,000
+            training updates per run.
+          </p>
+          <ResultsChart metric="accuracy" />
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-medium">What happens as the carry travels farther?</h2>
+          <p className="leading-relaxed">
+            I held the number of carries fixed at five and compared pairs of five-digit
+            numbers using the models trained on 25,000 examples. Here I counted individual
+            digits the models got wrong. Zero means every carry arose independently.
+            Four means a single carry propagated through four more columns.
+          </p>
+          <ResultsChart metric="error" />
+          <p className="leading-relaxed">
+            In the usual order, digit error climbed from 1.21% to 33.33%. With the ones
+            digit first, it stayed below 0.5% at every observed chain length. The order
+            that follows the arithmetic made the biggest difference on the longest chains.
           </p>
         </section>
       </article>

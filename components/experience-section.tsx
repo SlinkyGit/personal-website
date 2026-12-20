@@ -9,8 +9,8 @@ const experiences = [
     companyLink: "https://lakelandscientific.com/",
     period: "Feb. 2026 — Present",
     description:
-      "Building MCC Predict, a merchant intelligence system that infers Merchant Category Codes from transaction data, descriptors, and merchant metadata. Working across ML pipelines, feature engineering, data enrichment, LLM-assisted merchant research, and API-facing prediction workflows.",
-    skills: ["Machine Learning", "LLMs", "Python", "Data Pipelines", "APIs"],
+      "I build merchant intelligence and transaction classification systems using LLMs and data enrichment pipelines. I developed a customer-facing API for credit card statement uploads, implemented role-based access controls across both products, and designed separate OpenAPI specifications for customers and internal teams.",
+    skills: ["Machine Learning", "LLMs", "Python", "Data Pipelines", "OpenAPI", "Auth0"],
   },
   {
     role: "Software Engineer / Systems Engineer Intern",

@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/navigation"
 import { HeroSection } from "@/components/hero-section"
+import { RecentUpdates } from "@/components/recent-updates"
 import { ProjectsSection } from "@/components/projects-section"
 import { ResearchSection } from "@/components/research-section"
 import { ExperienceSection } from "@/components/experience-section"
@@ -10,9 +11,10 @@ export default function Home() {
     <div className="min-h-screen">
       <Navigation />
       
-      <main className="max-w-2xl mx-auto px-6">
+      <main className="max-w-2xl mx-auto px-6 [&>section]:scroll-mt-8">
         <section id="about">
           <HeroSection />
+          <RecentUpdates />
         </section>
         
         <div className="border-t border-border/50" />

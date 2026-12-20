@@ -1,7 +1,4 @@
-"use client"
-
 import Link from "next/link"
-import { useEffect, useState } from "react"
 
 const navItems = [
   { label: "About", href: "#about" },
@@ -11,40 +8,24 @@ const navItems = [
 ]
 
 export function Navigation() {
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
   return (
-    <nav 
-      className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/50"
-      style={{
-        opacity: mounted ? 1 : 0,
-        transform: mounted ? "translateY(0)" : "translateY(-10px)",
-        transition: "opacity 0.5s ease-out, transform 0.5s ease-out",
-      }}
-    >
+    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border/50 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 duration-500">
       <div className="max-w-2xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link href="/" className="font-medium text-foreground hover:text-accent transition-colors">
             NS
           </Link>
           
-          <ul className="flex items-center gap-6">
+          <ul className="flex items-center gap-3 min-[380px]:gap-5 sm:gap-6">
             {navItems.map((item, index) => (
-              <li 
+              <li
                 key={item.href}
-                style={{
-                  opacity: mounted ? 1 : 0,
-                  transform: mounted ? "translateY(0)" : "translateY(-5px)",
-                  transition: `opacity 0.5s ease-out ${150 + index * 50}ms, transform 0.5s ease-out ${150 + index * 50}ms`,
-                }}
+                className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 fill-mode-backwards duration-500"
+                style={{ animationDelay: `${150 + index * 50}ms` }}
               >
                 <Link
                   href={item.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-xs min-[380px]:text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {item.label}
                 </Link>

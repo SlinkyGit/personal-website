@@ -11,9 +11,16 @@ const projects = [
     tags: ["PyTorch", "LSTMs", "Transformers"],
   },
   {
+    title: "Retrieval Optimization in Scientific RAG Systems",
+    description:
+      "I tested three retrieval strategies across 508 scientific papers from CLEF 2026. Limiting repeated passages from the same paper increased the average number of distinct sources per question by 44.4% across six custom questions. Scores on a separate 12-question retrieval benchmark held steady.",
+    link: "/projects/clef-rag",
+    tags: ["Python", "LangChain", "ChromaDB", "Ollama", "Information Retrieval"],
+  },
+  {
     title: "MCC Predict / MIQA",
     description:
-      "Machine learning and merchant intelligence system for predicting Merchant Category Codes from transaction data, descriptors, and merchant metadata. Built data enrichment pipelines, feature engineering workflows, and LLM/API-assisted tools to improve classification accuracy and structure merchant information.",
+      "MCC Predict suggests Merchant Category Codes for businesses. I built pipelines that combine noisy transaction descriptions with merchant metadata and LLM-assisted research to turn inconsistent records into structured inputs for classification.",
     link: "https://lakelandscientific.com/",
     tags: ["Machine Learning", "LLMs", "Data Pipelines", "APIs"],
   },
